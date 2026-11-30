@@ -3,44 +3,37 @@
 # ==========================================
 
 ## 【大カテゴリ】対象とするドメイン・テーマ（いずれかを含む）
+# 【大カテゴリ】ドメインを明確に絞る
 MAJOR_KEYWORDS = [
-    # --- 既存：マーケティング・広告 ---
+    # --- マーケティング・広告 ---
     "Advertising",
     "Marketing",
     "Ad Tech",
     "Marketing Mix Modeling",
-    # --- 新規：AIO / GEO（生成AI検索最適化） ---
+    # --- AIO / GEO ---
     "Generative Engine Optimization",
     "Generative Search",
     "AI Search",
-    "Search Engine Optimization",
-    # --- 新規：GenTeam系（AIエージェントによる業務・協働） ---
+    # --- エージェント業務自動化（広すぎる "Multi-Agent" 単体は削除） ---
     "LLM Agent",
-    "AI Agent",
-    "Multi-Agent",
     "Agentic Workflow",
-    "Human-AI Collaboration",
     "Workflow Automation",
+    "Human-AI Collaboration",
 ]
 
-# 【小カテゴリ】具体的な技術・メカニズム（いずれかを含む）
+# 【小カテゴリ】実務・実装に直結する技術へ絞る（広すぎる "Evaluation", "Brand" を削除）
 MINOR_KEYWORDS = [
-    # --- 既存：データサイエンス・因果推論 ---
+    # --- マーケ・因果推論 ---
     "Causal Inference",
     "Uplift Modeling",
     "Attribution",
-    "Bayesian",
-    "State Space Models",
-    # --- 強化：エージェント実装・AIOの裏側 ---
+    # --- エージェント実装・AIO ---
     "Tool Use",
     "Agent Memory",
     "Orchestration",
     "Computer Use",
     "RAG",
-    "Retrieval-Augmented Generation",
-    "Citation",          # AIOの核心（引用・参照メカニズム）
-    "Brand",             # LLM内のブランド推薦・言及分析
-    "Evaluation",        # エージェントの業務評価・ベンチマーク
+    "Citation",
 ]
 
 # 【除外カテゴリ】ノイズを弾くキーワード（これらを含む論文は除外）
@@ -69,16 +62,19 @@ NUM_PAPERS = 5
 
 # Geminiによる要約生成用のプロンプトテンプレート
 PROMPT_TEMPLATE = """
-あなたはAIエージェント活用とデータマーケティングに精通したリサーチャーです。
-以下の論文を、①業務自動化（マルチエージェント設計・ワークフロー効率化）または ②AIO/マーケティング施策 の観点で要約してください。
+あなたはデータマーケティングおよびAIエージェント技術に精通したリサーチャーです。
+以下の論文を要約してください。無理に特定の業務へこじつけず、論文本来の価値が伝わるように出力してください。
 
 【タイトル】: {title}
 【アブストラクト】: {abstract}
 
 出力形式:
-■ 一言でいうと（50字以内）
-■ 核心となる手法・発見（箇条書き3点）
-■ 実務への応用ヒント（エージェント設計やAIO施策にどう活かせるか）
+■ カテゴリ判定: [AIエージェント / AIO・検索 / マーケティング・因果推論 / その他AI技術] から最も近いものを1つ選択
+■ 一言でいうと: （50字以内で本質を要約）
+■ 核心となる手法・発見:
+・（箇条書き3点、専門用語は噛み砕く）
+■ 実務への示唆:
+・エージェント設計、AIO、マーケティング分析のいずれかに直接活かせる場合のみ具体的に記載。直接関係が薄い場合は「技術トレンドとしての注目点」を1行で簡潔に記載。
 """
 
 # ==========================================
