@@ -41,7 +41,7 @@ def fetch_arxiv_papers(query, fetch_count=100):
     url = "https://export.arxiv.org/api/query"
     params = {
         "search_query": query,
-        "start": 0,　# 変更後（確実に最新から順にチェックする）
+        "start": 0,
         "max_results": fetch_count,
         "sortBy": "submittedDate",
         "sortOrder": "descending"
