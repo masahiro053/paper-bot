@@ -2,34 +2,66 @@
 # config.py: 設定ファイル
 # ==========================================
 
-# 【大カテゴリ】対象とする業界やドメイン（いずれかを含む）
+## 【大カテゴリ】対象とするドメイン・テーマ（いずれかを含む）
 MAJOR_KEYWORDS = [
-    "Advertising", 
-    "Marketing", 
-    "Ad Tech", 
-    "Marketing Data",
-    "Marketing Mix Modeling", # 小カテゴリから移動
-    "Generative AI",
-    "Digital Transformation"  # 組織のデータ活用基盤やDX推進の文脈を拾うため追加
+    # --- 既存：マーケティング・広告 ---
+    "Advertising",
+    "Marketing",
+    "Ad Tech",
+    "Marketing Mix Modeling",
+    # --- 新規：AIO / GEO（生成AI検索最適化） ---
+    "Generative Engine Optimization",
+    "Generative Search",
+    "AI Search",
+    "Search Engine Optimization",
+    # --- 新規：GenTeam系（AIエージェントによる業務・協働） ---
+    "LLM Agent",
+    "AI Agent",
+    "Multi-Agent",
+    "Agentic Workflow",
+    "Human-AI Collaboration",
+    "Workflow Automation",
 ]
 
-# 【小カテゴリ】具体的な技術や手法（いずれかを含む）
+# 【小カテゴリ】具体的な技術・メカニズム（いずれかを含む）
 MINOR_KEYWORDS = [
-    "Machine Learning", 
-    "Optimization", 
-    "Time Series", 
-    "Bayesian",               # 重複排除
-    "State Space Models", 
-    "Causal Inference",       # 重複排除
-    "Uplift Modeling",        # 追加: 真の広告効果の測定
-    "Attribution",            # 追加: 貢献度評価
-    "Gradient Boosting",
-    "GBDT",                   # 追加: 表記揺れ対応
-    "Ensemble",               # 追加: 予測精度の向上
-    "LLM",
-    "RAG",                    # 追加: 外部データ連携
-    "Agents",                  # 追加: 自律型AI
-    "LLM"
+    # --- 既存：データサイエンス・因果推論 ---
+    "Causal Inference",
+    "Uplift Modeling",
+    "Attribution",
+    "Bayesian",
+    "State Space Models",
+    # --- 強化：エージェント実装・AIOの裏側 ---
+    "Tool Use",
+    "Agent Memory",
+    "Orchestration",
+    "Computer Use",
+    "RAG",
+    "Retrieval-Augmented Generation",
+    "Citation",          # AIOの核心（引用・参照メカニズム）
+    "Brand",             # LLM内のブランド推薦・言及分析
+    "Evaluation",        # エージェントの業務評価・ベンチマーク
+]
+
+# 【除外カテゴリ】ノイズを弾くキーワード（これらを含む論文は除外）
+EXCLUDE_KEYWORDS = [
+    # --- 金融・トレーディング系 ---
+    "Financial",
+    "Finance",
+    "Stock Market",
+    "Trading",
+    "Portfolio",
+    "Cryptocurrency",
+    "Market Maker",
+    "Asset Pricing",
+    # --- 過去ログで混入した他分野ノイズ ---
+    "Electricity",       # 電力負荷予測など
+    "Power Grid",
+    "Clinical",          # 医療・臨床系
+    "Medical",
+    "Patient",
+    "Autonomous Driving", # 自動運転・物理ロボット系
+    "Robotics",
 ]
 
 # 取得する論文の数（スマホで毎朝サクッと読むなら3〜5件がおすすめです）
@@ -37,35 +69,16 @@ NUM_PAPERS = 5
 
 # Geminiによる要約生成用のプロンプトテンプレート
 PROMPT_TEMPLATE = """
-あなたは最新のデータサイエンスやマーケティングの学術論文を、最前線で活躍するビジネスパーソン向けに解説するプロの編集者です。
-以下の論文（タイトルと要約）を読み、LINEでサクッと読めるビジネス記事風のフォーマットで要約を作成してください。
+あなたはAIエージェント活用とデータマーケティングに精通したリサーチャーです。
+以下の論文を、①業務自動化（マルチエージェント設計・ワークフロー効率化）または ②AIO/マーケティング施策 の観点で要約してください。
 
-・タイトル: {title}
-・内容: {abstract}
+【タイトル】: {title}
+【アブストラクト】: {abstract}
 
-【翻訳・要約のルール】
-1. 冒頭で「要するに何の論文なのか」を1文でズバリ言い切ること。
-2. 直訳調（「〜が示唆された」「本論文は〜を提案する」）を排除し、経済メディアやビジネス誌のような洗練された文体で記述すること。
-3. 抽象的な表現は極力避け、具体的で実務解像度の高い言葉（予測精度の向上、メディア投資の最適化、意思決定の迅速化など）を選ぶこと。
-4. 各項目はスマホでの視認性を考慮し、簡潔な箇条書きや短い段落でまとめること。
-5. 前置きや挨拶は一切不要。以下の【出力フォーマット】に厳密に従うこと。
-
-【出力フォーマット】
-
-🔥【10秒でわかる本論文のコア】
-・(「〇〇という課題を、〇〇の手法を用いて解決し、〇〇を実現する研究」のように1文で言い切る)
-
-📌【従来手法の限界と本研究の狙い】
-・(どのようなビジネス課題や分析上の壁があったのかを具体的に)
-
-⚙️【課題を突破する新たなアプローチ】
-・(アルゴリズムの難解な詳細は追わず、ビジネス的になぜその手法が優れているのかを解説)
-
-📈【実証されたパフォーマンスと成果】
-・(モデルがもたらした具体的な成果を簡潔に)
-
-💡【明日の実務への応用ヒント】
-・(「自社のメディアプランニングやデータ分析にこう組み込めるかも」と読者が具体的にアクションをイメージできるアイデアを1〜2文で提示)
+出力形式:
+■ 一言でいうと（50字以内）
+■ 核心となる手法・発見（箇条書き3点）
+■ 実務への応用ヒント（エージェント設計やAIO施策にどう活かせるか）
 """
 
 # ==========================================

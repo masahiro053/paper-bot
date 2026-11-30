@@ -23,17 +23,25 @@ def save_history(filepath, new_ids):
         for paper_id in new_ids:
             f.write(f"{paper_id}\n")
 
-def build_arxiv_query(major_kws, minor_kws):
+def build_arxiv_query(major_kws, minor_kws, exclude_kws=None):
     major_query = "(" + " OR ".join([f'all:"{k}"' for k in major_kws]) + ")"
     minor_query = "(" + " OR ".join([f'all:"{k}"' for k in minor_kws]) + ")"
-    return f"{major_query} AND {minor_query}"
+    query = f"{major_query} AND {minor_query}"
+
+    if exclude_kws:
+        exclude_terms = [f'all:"{k}"' for k in exclude_kws]
+        exclude_terms.extend(['cat:q-fin.*', 'cat:cs.RO'])  # 金融・ロボティクス分野を丸ごと除外
+        exclude_query = "(" + " OR ".join(exclude_terms) + ")"
+        query = f"({query}) ANDNOT {exclude_query}"
+
+    return query
 
 def fetch_arxiv_papers(query, fetch_count=100):
     """指定した件数の論文データを取得する"""
     url = "https://export.arxiv.org/api/query"
     params = {
         "search_query": query,
-        "start": random.randint(0, 10),
+        "start": 0,　# 変更後（確実に最新から順にチェックする）
         "max_results": fetch_count,
         "sortBy": "submittedDate",
         "sortOrder": "descending"
@@ -69,14 +77,15 @@ def summarize_paper(paper_data, client):
 def send_to_line(message):
     url = "https://api.line.me/v2/bot/message/push"
     headers = {
-        "Content-Type": "application/json", 
+        "Content-Type": "application/json",
         "Authorization": f"Bearer {LINE_CHANNEL_ACCESS_TOKEN}"
     }
     payload = {
-        "to": LINE_USER_ID, 
+        "to": LINE_USER_ID,
         "messages": [{"type": "text", "text": message}]
     }
-    requests.post(url, headers=headers, json=payload)
+    response = requests.post(url, headers=headers, json=payload, timeout=15)
+    response.raise_for_status()
 
 def main():
     if not all([GEMINI_API_KEY, LINE_CHANNEL_ACCESS_TOKEN, LINE_USER_ID]):
