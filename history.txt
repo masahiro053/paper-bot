@@ -823,3 +823,8 @@ http://arxiv.org/abs/2612.40465v1
 http://arxiv.org/abs/2612.38436v2
 http://arxiv.org/abs/2612.37895v1
 http://arxiv.org/abs/2612.37492v1
+http://arxiv.org/abs/2612.36803v1
+http://arxiv.org/abs/2612.40781v1
+http://arxiv.org/abs/2612.36676v1
+http://arxiv.org/abs/2612.39010v1
+http://arxiv.org/abs/2612.36512v1
